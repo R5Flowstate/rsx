@@ -251,6 +251,17 @@ void CreateConsole()
 
 
 
+// Next to rsx.exe, never the working directory: a cache left in a mod's paks folder
+// is a stray file the mod loader refuses.
+static std::filesystem::path CacheDBPath()
+{
+    wchar_t exePath[MAX_PATH];
+    const DWORD len = GetModuleFileNameW(nullptr, exePath, MAX_PATH);
+    if (len == 0 || len >= MAX_PATH)
+        return std::filesystem::current_path() / "rsx_cache_db.bin";
+    return std::filesystem::path(exePath).parent_path() / "rsx_cache_db.bin";
+}
+
 int main(int argc, char* argv[])
 {
     CCommandLine cli(argc, argv);
@@ -320,7 +331,7 @@ int main(int argc, char* argv[])
     g_CrashHandler.Init();
 #endif
 
-    g_cacheDBManager.LoadFromFile((std::filesystem::current_path() / "rsx_cache_db.bin").string());
+    g_cacheDBManager.LoadFromFile((CacheDBPath()).string());
 
     // init pak asset types
     HandleAssetRegistration(&cli);
@@ -414,7 +425,7 @@ int main(int argc, char* argv[])
     }
 #endif
 
-    g_cacheDBManager.SaveToFile((std::filesystem::current_path() / "rsx_cache_db.bin").string());
+    g_cacheDBManager.SaveToFile((CacheDBPath()).string());
 
 #if !defined(BUILD_NOGUI)
     if (!noGui)
