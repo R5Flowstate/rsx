@@ -1,9 +1,9 @@
-# RSX (R5Flowstate / S21)
+# RSX (R5Flowstate)
 
-reSource Xtractor — extract and preview Respawn RPak / model assets. This fork
-is the S21 map-port extractor: it dumps **raw, re-packable** assets that RePak
-can feed back into an S21 pak. Upstream RSX is a general extractor/previewer
-and defaults to processed (not re-packable) output.
+reSource Xtractor - extract and preview Respawn RPak / model assets. This fork
+is the R5Flowstate map-port extractor: it dumps **raw, re-packable** assets
+that RePak can feed back into an S21 or S30 pak. Upstream RSX is a general
+extractor/previewer and defaults to processed (not re-packable) output.
 
 Upstream: [r-ex/rsx](https://github.com/r-ex/rsx).
 
@@ -23,6 +23,9 @@ Upstream: [r-ex/rsx](https://github.com/r-ex/rsx).
   lock each other).
 - Anim parse: bone arrays sized by bone count (no 256-bone stack overrun);
   materials null-check an unparsed newer shaderset instead of crashing.
+- S30/S31 asset readers: mdl_ v20/v21 (rebuilt to v17 at load, raw body kept),
+  ui v43, efct v35/36/38 operator lists, cube v2/v3, aseq v14/v16, font v12,
+  shdr v21 and shds v15; `(01)` map-pak patches are applied.
 
 ## Building
 
