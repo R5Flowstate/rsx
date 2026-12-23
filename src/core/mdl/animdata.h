@@ -443,14 +443,21 @@ public:
 	float end;		// end of all influence
 };
 
-constexpr int16_t maxSequenceBlends = (5 * 4); // max width and height I have observed
+constexpr int16_t maxSequenceBlends = 256; // 5 * 4 is the most retail uses, custom vehicle rigs go past it
 // because apex does not use indices!
-constexpr const int16_t defaultSequenceBlends[maxSequenceBlends] = {
-	0,	1,	2,	3,	4,
-	5,	6,	7,	8,	9,
-	10, 11, 12, 13, 14,
-	15, 16, 17, 18, 19,
+struct SequenceBlendTable_t
+{
+	int16_t v[maxSequenceBlends];
+
+	constexpr SequenceBlendTable_t() : v()
+	{
+		for (int16_t i = 0; i < maxSequenceBlends; i++)
+			v[i] = i;
+	}
+
+	constexpr operator const int16_t* () const { return v; }
 };
+inline constexpr SequenceBlendTable_t defaultSequenceBlends;
 
 struct ModelSeq_t
 {
