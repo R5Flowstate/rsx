@@ -251,8 +251,7 @@ private:
 		}
 
 		const int animCount = seqdesc.AnimCount();
-		const char* ends[24]{};
-		assertm(animCount < 24, "too many anims");
+		std::vector<const char*> ends(animCount);
 
 		// start at the last, and work back if required.
 		for (int i = 0; i < animCount; i++)
@@ -469,8 +468,7 @@ private:
 		}
 
 		const int animCount = seqdesc.AnimCount();
-		const char* ends[24]{};
-		assertm(animCount < 24, "too many anims");
+		std::vector<const char*> ends(animCount);
 
 		// start at the last, and work back if required.
 		for (int i = 0; i < animCount; i++)
